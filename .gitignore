@@ -1,0 +1,21 @@
+# --- Build artefacts ---
+*.o
+*.obj
+*.a
+*.exe
+main
+prefix_search
+test_tries
+prefix_example
+prefix_benchmark
+build/
+cmake-build-*/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml

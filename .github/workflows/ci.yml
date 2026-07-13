@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: make test
+      - name: Run example
+        run: make example
+      - name: Run benchmark smoke test
+        run: make prefix_benchmark && ./prefix_benchmark 1000 1
+      - name: Address and undefined behaviour sanitizers
+        run: |
+          g++ -std=c++17 -g -O1 -Wall -Wextra -pedantic \
+            -fsanitize=address,undefined -fno-omit-frame-pointer \
+            -Isrc tests/test_tries.cpp -o /tmp/test_tries_san
+          ASAN_OPTIONS=detect_leaks=1 /tmp/test_tries_san
